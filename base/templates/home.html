@@ -1,0 +1,67 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'basestyles.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= PROFILE HEADER ================= -->
+<div class="profile-header">
+
+    <!-- LEFT SIDE — IMAGE -->
+    <div class="profile-left">
+        <img src="{% static 'images/myphoto.jpg' %}" class="profile-img" alt="Profile Image">
+    </div>
+
+    <!-- RIGHT SIDE — DETAILS -->
+    <div class="profile-right">
+        <h2>Hemanth Pachava</h2>
+
+        <p><b>Phone:</b> +91 9346759092</p>
+        <p><b>Email:</b> pachavahemanth@gmail.com</p>
+
+        <div class="profile-buttons">
+            <a href="https://github.com/HEMANTH-172003" target="_blank" class="btn github">
+                GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/hemanthpachava/" target="_blank" class="btn linkedin">
+                LinkedIn
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= EXPERIENCE SECTION ================= -->
+<h2>Experience</h2>
+
+{% for j in jobs %}
+<div class="job-card">
+
+    <div class="job-left">
+        <img src="{{ j.company_photo.url }}" class="company-img" alt="Company Image">
+    </div>
+
+    <div class="job-right">
+        <h3>{{ j.role }}</h3>
+        <p>{{ j.company_name }}</p>
+        <p>{{ j.company_location }}</p>
+
+        <p>
+            {{ j.start_date }} —
+            {% if j.end_date %}
+                {{ j.end_date }}
+            {% else %}
+                Present
+            {% endif %}
+        </p>
+    </div>
+
+</div>
+{% endfor %}
+
+{% endblock %}

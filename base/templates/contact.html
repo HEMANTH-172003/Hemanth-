@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'basestyles.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h2>Contact Me</h2>
+
+{% if success %}
+<p>Message sent successfully ✅</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="text" name="contact_no" placeholder="Contact No" required>
+    <input type="email" name="mail_id" placeholder="Email" required>
+    <textarea name="message" placeholder="Message"></textarea>
+
+    <button type="submit">Send</button>
+</form>
+
+{% endblock %}

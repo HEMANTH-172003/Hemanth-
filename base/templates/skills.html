@@ -1,0 +1,30 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'basestyles.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Skills</h2>
+
+<div class="skills-container">
+
+    {% for s in skills %}
+    <div class="skill-card">
+        <h3 class="skill-title">{{ s.skill_name }}</h3>
+
+        {% if s.certificate %}
+            <a class="skill-btn" href="{{ s.certificate.url }}" target="_blank">
+                View Certificate
+            </a>
+        {% else %}
+            <p class="no-cert">No certificate uploaded</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

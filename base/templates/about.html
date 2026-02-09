@@ -1,0 +1,59 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'basestyles.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h2>About Me</h2>
+
+<center>
+<p>
+Highly motivated software developer with a solid background in Python, Machine Learning, and web development, 
+seeking an entry-level role to build scalable solutions and work on real-world projects. 
+</p>
+</center>
+
+<h2>Education</h2>
+
+<div class="edu-card">
+    <img src="{% static 'images/bvs.jpg' %}">
+
+    <div class="edu-info">
+        <h3>Schooling</h3>
+        <p><b>School:</b> BVS High School</p>
+        <p><b>Stream:</b> SSC</p>
+        <p><b>Years:</b> 2018 – 2019</p>
+        <p><b>Percentage:</b> 9.8</p>
+    </div>
+</div>
+
+
+<div class="edu-card">
+    <img src="{% static 'images/inter.jpg' %}">
+
+    <div class="edu-info">
+        <h3>Intermediate</h3>
+        <p><b>College:</b> Narayana Junior College</p>
+        <p><b>Stream:</b> MPC</p>
+        <p><b>Years:</b> 2019 – 2021</p>
+        <p><b>Percentage:</b> 88%</p>
+    </div>
+</div>
+
+
+<div class="edu-card">
+    <img src="{% static 'images/btech.jpg' %}">
+
+    <div class="edu-info">
+        <h3>B.Tech</h3>
+        <p><b>College:</b> Dhanekula Institute Of Engineering & Technology</p>
+        <p><b>Stream:</b> CSE - AI&ML</p>
+        <p><b>Years:</b> 2021 – 2025</p>
+        <p><b>CGPA:</b> 8.04</p>
+    </div>
+</div>
+
+{% endblock %}

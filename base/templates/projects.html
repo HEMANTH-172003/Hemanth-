@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'basestyles.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Projects</h2>
+
+<div class="projects-container">
+
+    {% for p in projects %}
+    <div class="project-card">
+        <h3 class="project-title">{{ p.title }}</h3>
+
+        <div class="project-desc">
+        {{ p.description }}
+        </div>
+
+        <pre class="project-tools">
+            <b>Tools:</b> {{ p.tools_used }}
+        </pre>
+
+        {% if p.deploy_link %}
+        <a class="project-btn" href="{{ p.deploy_link }}" target="_blank">
+            Live Link
+        </a>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
