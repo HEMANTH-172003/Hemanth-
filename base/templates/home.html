@@ -1,67 +1,198 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'basestyles.css' %}">
-{% endblock %}
-
 {% block content %}
 
-<!-- ================= PROFILE HEADER ================= -->
-<div class="profile-header">
+<!-- 1. HERO SECTION -->
+<section class="hero-card">
+    <div class="hero-content">
+        <div class="section-category"><i class="fa-solid fa-terminal"></i> Welcome to My Portfolio</div>
+        <h1 class="hero-name">Hemanth Pachava</h1>
+        <p class="hero-tagline">AI & Machine Learning Engineer • Python Full-Stack Developer</p>
+        <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 24px; max-width: 650px;">
+            Passionate software engineer focused on designing intelligent algorithms, building scalable backend APIs with Django, and delivering high-impact web applications.
+        </p>
 
-    <!-- LEFT SIDE — IMAGE -->
-    <div class="profile-left">
-        <img src="{% static 'images/myphoto.jpg' %}" class="profile-img" alt="Profile Image">
-    </div>
+        <div class="hero-info-grid">
+            <div class="info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>princepachava@gmail.com</span>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>+91 9346759092</span>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Andhra Pradesh, India</span>
+            </div>
+        </div>
 
-    <!-- RIGHT SIDE — DETAILS -->
-    <div class="profile-right">
-        <h2>Hemanth Pachava</h2>
-
-        <p><b>Phone:</b> +91 9346759092</p>
-        <p><b>Email:</b> pachavahemanth@gmail.com</p>
-
-        <div class="profile-buttons">
-            <a href="https://github.com/HEMANTH-172003" target="_blank" class="btn github">
-                GitHub
+        <div class="hero-actions">
+            <a href="{% url 'projects' %}" class="btn-primary">
+                <i class="fa-solid fa-rocket"></i> Explore Projects
             </a>
-
-            <a href="https://www.linkedin.com/in/hemanthpachava/" target="_blank" class="btn linkedin">
-                LinkedIn
+            <a href="{% url 'contact' %}" class="btn-secondary">
+                <i class="fa-solid fa-paper-plane"></i> Contact Me
+            </a>
+            <a href="https://github.com/HEMANTH-172003" target="_blank" class="btn-secondary" title="GitHub Profile">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/hemanthpachava/" target="_blank" class="btn-secondary" title="LinkedIn Profile">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
             </a>
         </div>
     </div>
 
-</div>
+    <div class="hero-avatar-wrapper">
+        <img src="{% static 'images/myphoto.jpg' %}" class="hero-avatar" alt="Hemanth Pachava Profile">
+        <div class="avatar-badge">
+            <span class="pulse-dot"></span> Available for Hire
+        </div>
+    </div>
+</section>
 
-
-<!-- ================= EXPERIENCE SECTION ================= -->
-<h2>Experience</h2>
-
-{% for j in jobs %}
-<div class="job-card">
-
-    <div class="job-left">
-        <img src="{{ j.company_photo.url }}" class="company-img" alt="Company Image">
+<!-- 2. HIGHLIGHTS & STATS -->
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+            <div class="stat-number">B.Tech</div>
+            <div class="stat-label">CSE - AI & ML (2021 – 2025)</div>
+        </div>
     </div>
 
-    <div class="job-right">
-        <h3>{{ j.role }}</h3>
-        <p>{{ j.company_name }}</p>
-        <p>{{ j.company_location }}</p>
-
-        <p>
-            {{ j.start_date }} —
-            {% if j.end_date %}
-                {{ j.end_date }}
-            {% else %}
-                Present
-            {% endif %}
-        </p>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-award"></i>
+        </div>
+        <div>
+            <div class="stat-number">8.04 CGPA</div>
+            <div class="stat-label">Academic Distinction</div>
+        </div>
     </div>
 
-</div>
-{% endfor %}
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-code"></i>
+        </div>
+        <div>
+            <div class="stat-number">Python & Django</div>
+            <div class="stat-label">Core Engineering Stack</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-brain"></i>
+        </div>
+        <div>
+            <div class="stat-number">Machine Learning</div>
+            <div class="stat-label">Predictive Analytics & AI</div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. FEATURED PROJECTS PREVIEW -->
+{% if featured_projects %}
+<section class="featured-projects-section" style="margin-bottom: 60px;">
+    <div class="section-header-row">
+        <div>
+            <div class="section-category">Portfolio Showcase</div>
+            <h2 class="section-title">Featured Projects</h2>
+        </div>
+        <a href="{% url 'projects' %}" class="btn-secondary" style="font-size: 0.88rem; padding: 8px 16px;">
+            View All Projects <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="projects-grid">
+        {% for p in featured_projects %}
+        <div class="project-card">
+            <div class="project-header">
+                <h3 class="project-title">{{ p.title }}</h3>
+                <p class="project-description">{{ p.description|truncatewords:20 }}</p>
+            </div>
+
+            <div>
+                <div class="tech-stack-container">
+                    <span class="tech-badge">
+                        <i class="fa-solid fa-microchip"></i> {{ p.tools_used }}
+                    </span>
+                </div>
+
+                <div class="project-footer">
+                    {% if p.deploy_link %}
+                    <a class="btn-primary" href="{{ p.deploy_link }}" target="_blank" style="padding: 8px 14px; font-size: 0.85rem;">
+                        <span>Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- 4. WORK EXPERIENCE SECTION -->
+<section class="experience-section">
+    <div class="section-header-row">
+        <div>
+            <div class="section-category">Career & Industry</div>
+            <h2 class="section-title">Work Experience</h2>
+        </div>
+    </div>
+
+    <div class="timeline-container">
+        {% for j in jobs %}
+        <div class="timeline-card">
+            <div class="timeline-media">
+                <img src="{{ j.company_photo.url }}" alt="{{ j.company_name }} Logo">
+            </div>
+
+            <div class="timeline-body">
+                <h3>{{ j.role }}</h3>
+                <div class="timeline-subtitle">
+                    <i class="fa-solid fa-building"></i> {{ j.company_name }}
+                </div>
+                <div class="timeline-meta">
+                    <span><i class="fa-solid fa-location-dot"></i> {{ j.company_location }}</span>
+                    <span class="timeline-badge">
+                        <i class="fa-regular fa-calendar-days"></i>
+                        {{ j.start_date|date:"M Y" }} —
+                        {% if j.end_date %}
+                            {{ j.end_date|date:"M Y" }}
+                        {% else %}
+                            Present
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="timeline-card">
+            <div class="timeline-body" style="grid-column: 1 / -1; text-align: center; padding: 20px;">
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    <i class="fa-solid fa-briefcase" style="margin-right: 8px; color: var(--primary);"></i>
+                    Experience details will be listed here.
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- 5. CALL TO ACTION BANNER -->
+<section class="cta-banner">
+    <div class="section-category" style="text-align: center;">Get In Touch</div>
+    <h2>Let's Build Something Great Together</h2>
+    <p>Looking for a talented Full-Stack Python & Machine Learning Engineer to join your team?</p>
+    <a href="{% url 'contact' %}" class="btn-primary" style="padding: 14px 28px; font-size: 1rem;">
+        <span>Send a Message</span> <i class="fa-solid fa-paper-plane"></i>
+    </a>
+</section>
 
 {% endblock %}

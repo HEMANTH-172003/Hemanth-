@@ -1,0 +1,58 @@
+{
+  "projects": [
+    {
+      "title": "Machine Learning Disease Prediction System",
+      "description": "An intelligent predictive health analytics platform leveraging Scikit-Learn classification algorithms to analyze patient diagnostics and predict health risk indicators with high accuracy.",
+      "tools_used": "Python, Scikit-Learn, Pandas, Django, HTML/CSS",
+      "deploy_link": "https://github.com/HEMANTH-172003"
+    },
+    {
+      "title": "Smart E-Commerce Web Application",
+      "description": "Full-stack e-commerce web platform featuring product catalog, secure cart checkout, user authentication, and admin order management built with Django framework.",
+      "tools_used": "Python, Django, SQLite, Bootstrap, JavaScript",
+      "deploy_link": "https://github.com/HEMANTH-172003"
+    },
+    {
+      "title": "AI Image Classification & Recognition API",
+      "description": "Deep learning image classification service utilizing computer vision pipelines to process and categorize image datasets efficiently.",
+      "tools_used": "Python, TensorFlow, OpenCV, Django REST Framework",
+      "deploy_link": "https://github.com/HEMANTH-172003"
+    }
+  ],
+  "skills": [
+    {
+      "skill_name": "Python & Django Framework",
+      "certificate": ""
+    },
+    {
+      "skill_name": "Machine Learning & AI Algorithms",
+      "certificate": ""
+    },
+    {
+      "skill_name": "Data Structures & Algorithms",
+      "certificate": ""
+    },
+    {
+      "skill_name": "SQL & Relational Databases",
+      "certificate": ""
+    },
+    {
+      "skill_name": "HTML5, CSS3 & JavaScript",
+      "certificate": ""
+    },
+    {
+      "skill_name": "Git & GitHub CI/CD Workflows",
+      "certificate": ""
+    }
+  ],
+  "experiences": [
+    {
+      "role": "Python & AI Developer Intern",
+      "company_name": "SotioTech Software Solutions",
+      "company_location": "Vijayawada, India",
+      "start_date": "2024-06-01",
+      "end_date": "2024-12-31",
+      "company_photo": "company/sotiotech.png"
+    }
+  ]
+}

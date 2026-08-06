@@ -125,3 +125,21 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 MEDIA_URL = '/images/'
 
 MEDIA_ROOT = BASE_DIR/'static/images'
+
+# Email Configuration
+import os
+
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', 'princepachava@gmail.com')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', 'lals wmri ahyr wcty')
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+RECIPIENT_EMAIL = 'princepachava@gmail.com'
+
+
+
+

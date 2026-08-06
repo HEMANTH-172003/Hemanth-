@@ -1,13 +1,32 @@
-<nav>
-    <div class="logo">
-        <h2>My PortFolio</h2>
-    </div>
+<header class="navbar-header">
+    <nav class="navbar-container">
+        <a href="{% url 'home' %}" class="nav-logo">
+            <span class="logo-icon"><i class="fa-solid fa-code"></i></span>
+            <span class="logo-text">Hemanth<span class="logo-highlight">.dev</span></span>
+        </a>
 
-    <div class="links">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'about' %}">About</a>
-        <a href="{% url 'projects' %}">Projects</a>
-        <a href="{% url 'skills' %}">Skills</a>
-        <a href="{% url 'contact' %}">Contact</a>
-    </div>
-</nav>
+        <div class="nav-links" id="navLinks">
+            <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                <i class="fa-solid fa-house nav-icon"></i> Home
+            </a>
+            <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                <i class="fa-solid fa-user nav-icon"></i> About
+            </a>
+            <a href="{% url 'projects' %}" class="{% if request.resolver_match.url_name == 'projects' %}active{% endif %}">
+                <i class="fa-solid fa-laptop-code nav-icon"></i> Projects
+            </a>
+            <a href="{% url 'skills' %}" class="{% if request.resolver_match.url_name == 'skills' %}active{% endif %}">
+                <i class="fa-solid fa-screwdriver-wrench nav-icon"></i> Skills
+            </a>
+            <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %} contact-btn">
+                <i class="fa-solid fa-paper-plane nav-icon"></i> Contact
+            </a>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+</header>

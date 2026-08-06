@@ -1,36 +1,49 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'basestyles.css' %}">
-{% endblock %}
-
 {% block content %}
 
-<h2 class="page-title">Projects</h2>
+<section class="projects-section">
+    <div class="section-category">Engineering Works</div>
+    <h2 class="page-title">Featured Projects</h2>
+    <p class="section-subtitle">Real-world applications, machine learning solutions, and software engineering projects</p>
 
-<div class="projects-container">
+    <div class="projects-grid">
+        {% for p in projects %}
+        <div class="project-card">
+            <div class="project-header">
+                <h3 class="project-title">{{ p.title }}</h3>
+                <p class="project-description">{{ p.description }}</p>
+            </div>
 
-    {% for p in projects %}
-    <div class="project-card">
-        <h3 class="project-title">{{ p.title }}</h3>
+            <div>
+                <div class="tech-stack-container">
+                    <span class="tech-badge">
+                        <i class="fa-solid fa-layer-group"></i> {{ p.tools_used }}
+                    </span>
+                </div>
 
-        <div class="project-desc">
-        {{ p.description }}
+                <div class="project-footer">
+                    {% if p.deploy_link %}
+                    <a class="btn-primary" href="{{ p.deploy_link }}" target="_blank" style="padding: 9px 18px; font-size: 0.88rem;">
+                        <span>View Live Demo</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    {% else %}
+                    <span style="color: var(--text-dim); font-size: 0.85rem; font-style: italic;">
+                        <i class="fa-solid fa-lock" style="margin-right: 4px;"></i> Internal Repository / Demo Coming Soon
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
         </div>
-
-        <pre class="project-tools">
-            <b>Tools:</b> {{ p.tools_used }}
-        </pre>
-
-        {% if p.deploy_link %}
-        <a class="project-btn" href="{{ p.deploy_link }}" target="_blank">
-            Live Link
-        </a>
-        {% endif %}
+        {% empty %}
+        <div class="project-card" style="grid-column: 1 / -1; text-align: center; padding: 45px;">
+            <i class="fa-solid fa-folder-open" style="font-size: 2.8rem; color: var(--primary); margin-bottom: 16px;"></i>
+            <h3 style="color: #ffffff; margin-bottom: 8px;">No Projects Listed Yet</h3>
+            <p style="color: var(--text-muted);">Add projects via the Django Admin interface to feature them here.</p>
+        </div>
+        {% endfor %}
     </div>
-    {% endfor %}
-
-</div>
+</section>
 
 {% endblock %}

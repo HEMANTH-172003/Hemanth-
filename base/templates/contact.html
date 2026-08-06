@@ -1,27 +1,110 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'basestyles.css' %}">
-{% endblock %}
-
 {% block content %}
 
-<h2>Contact Me</h2>
+<section class="contact-section">
+    <div class="section-category">Get In Touch</div>
+    <h2 class="page-title">Contact & Inquiries</h2>
+    <p class="section-subtitle">Have a project idea, job opening, or collaboration request? Send me a message below!</p>
 
-{% if success %}
-<p>Message sent successfully ✅</p>
-{% endif %}
+    <div class="contact-layout">
+        <!-- CONTACT INFO -->
+        <div class="contact-info-card">
+            <div>
+                <h3 style="font-size: 1.5rem; color: #ffffff; margin-bottom: 22px; font-weight: 800;">Contact Information</h3>
+                
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Email Address</h4>
+                        <a href="mailto:princepachava@gmail.com">princepachava@gmail.com</a>
+                    </div>
+                </div>
 
-<form method="POST">
-    {% csrf_token %}
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Phone / WhatsApp</h4>
+                        <a href="tel:+919346759092">+91 9346759092</a>
+                    </div>
+                </div>
 
-    <input type="text" name="name" placeholder="Name" required>
-    <input type="text" name="contact_no" placeholder="Contact No" required>
-    <input type="email" name="mail_id" placeholder="Email" required>
-    <textarea name="message" placeholder="Message"></textarea>
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>Andhra Pradesh, India</p>
+                    </div>
+                </div>
+            </div>
 
-    <button type="submit">Send</button>
-</form>
+            <div style="border-top: 1px solid var(--border-color); padding-top: 22px; margin-top: 22px;">
+                <h4 style="color: #ffffff; font-size: 0.95rem; margin-bottom: 14px; font-weight: 700;">Connect On Social Media</h4>
+                <div class="footer-socials" style="justify-content: flex-start;">
+                    <a href="https://github.com/HEMANTH-172003" target="_blank" aria-label="GitHub" title="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/hemanthpachava/" target="_blank" aria-label="LinkedIn" title="LinkedIn">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form-card">
+            {% if success %}
+            <div class="alert-success">
+                <i class="fa-solid fa-circle-check" style="font-size: 1.3rem;"></i>
+                <span>Your message has been sent successfully! I will get back to you shortly.</span>
+            </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label" for="name">Your Name</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="e.g. John Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="contact_no">Contact Number</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="text" id="contact_no" name="contact_no" class="form-input" placeholder="e.g. +91 9876543210" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="mail_id">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="mail_id" name="mail_id" class="form-input" placeholder="e.g. john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="message">Message</label>
+                    <textarea id="message" name="message" class="form-textarea" placeholder="Write your message or project inquiry here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 14px; font-size: 1rem; border: none; cursor: pointer;">
+                    <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
 
 {% endblock %}

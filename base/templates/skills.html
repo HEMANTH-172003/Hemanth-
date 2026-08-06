@@ -1,30 +1,40 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'basestyles.css' %}">
-{% endblock %}
-
 {% block content %}
 
-<h2 class="page-title">Skills</h2>
+<section class="skills-section">
+    <div class="section-category">Competencies</div>
+    <h2 class="page-title">Technical Skills & Certifications</h2>
+    <p class="section-subtitle">Core programming languages, frameworks, AI tools, and verified achievements</p>
 
-<div class="skills-container">
+    <div class="skills-grid">
+        {% for s in skills %}
+        <div class="skill-card">
+            <div class="skill-icon-wrap">
+                <i class="fa-solid fa-code"></i>
+            </div>
 
-    {% for s in skills %}
-    <div class="skill-card">
-        <h3 class="skill-title">{{ s.skill_name }}</h3>
+            <h3 class="skill-title">{{ s.skill_name }}</h3>
 
-        {% if s.certificate %}
-            <a class="skill-btn" href="{{ s.certificate.url }}" target="_blank">
-                View Certificate
-            </a>
-        {% else %}
-            <p class="no-cert">No certificate uploaded</p>
-        {% endif %}
+            {% if s.certificate %}
+                <a class="skill-btn" href="{{ s.certificate.url }}" target="_blank" title="View Certificate Document">
+                    <i class="fa-solid fa-award"></i> View Certificate
+                </a>
+            {% else %}
+                <span class="no-cert-badge">
+                    <i class="fa-solid fa-circle-check" style="color: var(--primary); margin-right: 4px;"></i> Verified Competency
+                </span>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="skill-card" style="grid-column: 1 / -1; text-align: center; padding: 45px;">
+            <i class="fa-solid fa-layer-group" style="font-size: 2.8rem; color: var(--primary); margin-bottom: 16px;"></i>
+            <h3 style="color: #ffffff; margin-bottom: 8px;">No Skills Listed Yet</h3>
+            <p style="color: var(--text-muted);">Add skills and certificates via the Django Admin panel.</p>
+        </div>
+        {% endfor %}
     </div>
-    {% endfor %}
-
-</div>
+</section>
 
 {% endblock %}

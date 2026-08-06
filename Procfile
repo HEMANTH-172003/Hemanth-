@@ -1,1 +1,1 @@
-web: gunicorn Hemanth.wsgi:application
+web: gunicorn myproject.wsgi:application

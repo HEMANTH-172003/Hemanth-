@@ -1,59 +1,102 @@
 {% extends 'main.html' %}
 {% load static %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'basestyles.css' %}">
-{% endblock %}
-
 {% block content %}
 
-<h2>About Me</h2>
+<!-- ABOUT HERO SECTION -->
+<section class="about-hero" style="margin-bottom: 60px;">
+    <div class="section-category">Biography</div>
+    <h2 class="page-title">About Me</h2>
+    <p class="section-subtitle">Dedicated developer committed to engineering robust software solutions</p>
 
-<center>
-<p>
-Highly motivated software developer with a solid background in Python, Machine Learning, and web development, 
-seeking an entry-level role to build scalable solutions and work on real-world projects. 
-</p>
-</center>
-
-<h2>Education</h2>
-
-<div class="edu-card">
-    <img src="{% static 'images/bvs.jpg' %}">
-
-    <div class="edu-info">
-        <h3>Schooling</h3>
-        <p><b>School:</b> BVS High School</p>
-        <p><b>Stream:</b> SSC</p>
-        <p><b>Years:</b> 2018 – 2019</p>
-        <p><b>Percentage:</b> 9.8</p>
+    <div class="hero-card" style="margin-bottom: 0; padding: 40px;">
+        <div class="hero-content" style="text-align: center;">
+            <p style="font-size: 1.15rem; color: var(--text-main); line-height: 1.85; max-width: 860px; margin: 0 auto 20px;">
+                Highly motivated software developer with a solid background in <b>Python</b>, <b>Machine Learning</b>, 
+                and <b>Full-Stack Web Development</b>. Eager to build scalable solutions, implement intelligent algorithms, 
+                and contribute to impactful real-world engineering projects.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <span class="tech-badge"><i class="fa-brands fa-python"></i> Python</span>
+                <span class="tech-badge"><i class="fa-solid fa-server"></i> Django</span>
+                <span class="tech-badge"><i class="fa-solid fa-brain"></i> Machine Learning</span>
+                <span class="tech-badge"><i class="fa-solid fa-database"></i> SQL / PostgreSQL</span>
+                <span class="tech-badge"><i class="fa-brands fa-html5"></i> Web Engineering</span>
+            </div>
+        </div>
     </div>
-</div>
+</section>
 
+<!-- EDUCATION TIMELINE SECTION -->
+<section class="education-section">
+    <div class="section-category">Academic Journey</div>
+    <h2 class="section-title">Education & Qualifications</h2>
+    <p class="section-subtitle">Formal education, specializations, and academic performance</p>
 
-<div class="edu-card">
-    <img src="{% static 'images/inter.jpg' %}">
+    <div class="timeline-container">
+        <!-- B.TECH -->
+        <div class="timeline-card">
+            <div class="timeline-media">
+                <img src="{% static 'images/btech.jpg' %}" alt="B.Tech Campus Photo">
+            </div>
+            <div class="timeline-body">
+                <h3>Bachelor of Technology (B.Tech)</h3>
+                <div class="timeline-subtitle">
+                    <i class="fa-solid fa-graduation-cap"></i> Dhanekula Institute Of Engineering & Technology
+                </div>
+                <div class="timeline-meta">
+                    <span><i class="fa-solid fa-microchip"></i> Specialization: CSE - AI & ML</span>
+                    <span><i class="fa-regular fa-calendar-days"></i> 2021 – 2025</span>
+                    <span class="timeline-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border-color: rgba(16, 185, 129, 0.35);">
+                        <i class="fa-solid fa-award"></i> CGPA: 8.04
+                    </span>
+                </div>
+                <p class="timeline-desc">Focused on artificial intelligence algorithms, machine learning model architectures, object-oriented programming, and web app design.</p>
+            </div>
+        </div>
 
-    <div class="edu-info">
-        <h3>Intermediate</h3>
-        <p><b>College:</b> Narayana Junior College</p>
-        <p><b>Stream:</b> MPC</p>
-        <p><b>Years:</b> 2019 – 2021</p>
-        <p><b>Percentage:</b> 88%</p>
+        <!-- INTERMEDIATE -->
+        <div class="timeline-card">
+            <div class="timeline-media">
+                <img src="{% static 'images/inter.jpg' %}" alt="Intermediate College Photo">
+            </div>
+            <div class="timeline-body">
+                <h3>Intermediate Education (MPC)</h3>
+                <div class="timeline-subtitle">
+                    <i class="fa-solid fa-school"></i> Narayana Junior College
+                </div>
+                <div class="timeline-meta">
+                    <span><i class="fa-solid fa-square-root-variable"></i> Stream: Maths, Physics, Chemistry</span>
+                    <span><i class="fa-regular fa-calendar-days"></i> 2019 – 2021</span>
+                    <span class="timeline-badge" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4; border-color: rgba(6, 182, 212, 0.35);">
+                        <i class="fa-solid fa-award"></i> Score: 88%
+                    </span>
+                </div>
+                <p class="timeline-desc">Advanced foundational coursework in analytical problem solving, mathematics, and physical sciences.</p>
+            </div>
+        </div>
+
+        <!-- SCHOOLING -->
+        <div class="timeline-card">
+            <div class="timeline-media">
+                <img src="{% static 'images/bvs.jpg' %}" alt="High School Photo">
+            </div>
+            <div class="timeline-body">
+                <h3>Secondary Schooling (SSC)</h3>
+                <div class="timeline-subtitle">
+                    <i class="fa-solid fa-school"></i> BVS High School
+                </div>
+                <div class="timeline-meta">
+                    <span><i class="fa-solid fa-book"></i> General Board (SSC)</span>
+                    <span><i class="fa-regular fa-calendar-days"></i> 2018 – 2019</span>
+                    <span class="timeline-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.35);">
+                        <i class="fa-solid fa-award"></i> GPA: 9.8
+                    </span>
+                </div>
+                <p class="timeline-desc">Completed secondary school education with distinction performance.</p>
+            </div>
+        </div>
     </div>
-</div>
-
-
-<div class="edu-card">
-    <img src="{% static 'images/btech.jpg' %}">
-
-    <div class="edu-info">
-        <h3>B.Tech</h3>
-        <p><b>College:</b> Dhanekula Institute Of Engineering & Technology</p>
-        <p><b>Stream:</b> CSE - AI&ML</p>
-        <p><b>Years:</b> 2021 – 2025</p>
-        <p><b>CGPA:</b> 8.04</p>
-    </div>
-</div>
+</section>
 
 {% endblock %}

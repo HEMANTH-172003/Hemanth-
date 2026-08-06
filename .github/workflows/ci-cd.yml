@@ -1,0 +1,58 @@
+name: Portfolio Django CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build, System Check & Sync External Data
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Django System Check
+        run: |
+          python manage.py check
+
+      - name: Apply Database Migrations
+        run: |
+          python manage.py migrate --noinput
+
+      - name: Sync External Portfolio Model Data
+        run: |
+          python manage.py import_portfolio_data --file data/portfolio_data.json
+
+      - name: Collect Static Files
+        run: |
+          python manage.py collectstatic --noinput
+        env:
+          SECRET_KEY: "ci-cd-build-secret-key"
+
+  deploy:
+    name: Production Deployment Stage
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Host (Render / Heroku / Cloud)
+        run: |
+          echo "Build & External Data Sync verified successfully!"
+          echo "Ready for production deployment pipeline."
